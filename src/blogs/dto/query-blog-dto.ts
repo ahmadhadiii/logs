@@ -5,4 +5,4 @@ export class QueryBlogDto extends createZodDto(z.object({
     skip: z.coerce.number(),
     take: z.coerce.number(),
     title: z.string()
-})){}
+}).partial()){}

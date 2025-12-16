@@ -9,15 +9,22 @@ import { QueryBlogDto } from './dto/query-blog-dto';
 
 @Injectable()
 export class BlogsService {
-  constructor (private readonly prisma: PrismaService)  {}
+  constructor(private readonly prisma: PrismaService) {}
 
-    async create(createBlogDto: CreateBlogDto) {
-        const blog = await this.prisma.blog.create ({
-          data: createBlogDto
+ async create(createBlogDto: CreateBlogDto, authorId: number) {
+  
+  const blog = await this.prisma.blog.create({
+    data: {
+      title: createBlogDto.title,
+      content: createBlogDto.content,
+      author: { connect: { id: authorId } },
+    },
+    include: {
+      author: { select: { id: true, username: true } },
+    },
+  });
 
-   }) 
-        return blog ;
-       
+  return blog;
 }
 
    async getPostById  (id: string) {
@@ -26,6 +33,7 @@ export class BlogsService {
   
 
   }
+  
   async findAll (query:QueryBlogDto){
    const blog = await this.prisma.blog.findMany({
       skip: query.skip,
