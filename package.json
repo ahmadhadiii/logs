@@ -17,7 +17,9 @@
     "test:watch": "jest --watch",
     "test:cov": "jest --coverage",
     "test:debug": "node --inspect-brk -r tsconfig-paths/register -r ts-node/register node_modules/.bin/jest --runInBand",
-    "test:e2e": "jest --config ./test/jest-e2e.json"
+    "test:e2e": "jest --config ./test/jest-e2e.json",
+    "test:flow": "vitest run src/flow.test.ts",
+    "DBgenerate": "npx kysely-codegen --out-file sql/types.ts --numeric-parser number"
   },
   "dependencies": {
     "@anatine/zod-nestjs": "^2.0.12",
@@ -33,10 +35,12 @@
     "jsonwebtoken": "^9.0.3",
     "kysely": "^0.28.9",
     "nestjs-prisma-pagination": "^1.0.24",
+    "otplib": "^12.0.1",
     "pg": "^8.16.3",
     "reflect-metadata": "^0.2.2",
     "rxjs": "^7.8.1",
-    "typeorm": "^0.3.28"
+    "typeorm": "^0.3.28",
+    "winston": "^3.19.0"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3.2.0",
@@ -65,7 +69,8 @@
     "ts-node": "^10.9.2",
     "tsconfig-paths": "^4.2.0",
     "typescript": "^5.9.3",
-    "typescript-eslint": "^8.20.0"
+    "typescript-eslint": "^8.20.0",
+    "vitest": "^4.0.16"
   },
   "jest": {
     "moduleFileExtensions": [

@@ -7,14 +7,26 @@ import {
   Patch,
   Post,
   Query,
+  UseGuards,
 } from '@nestjs/common';
 import { userrepository } from 'src/user.repository';
-import type { NewUser, UserUpdate } from 'src/types';
 import { CreateUserDto } from './dto/create-user.dto';
+import { AuthGuard } from 'src/auth/auth.guard';
+import type { DB } from 'sql/types';
+import type { Insertable, Updateable } from 'kysely';
+import { Logger } from 'winston';
+import { Inject } from '@nestjs/common';
+type UserRow = DB['User'];
+type NewUser = Insertable<UserRow>;
+type UserUpdate = Updateable<UserRow>;
 
 @Controller('user-repo')
+@UseGuards(AuthGuard)
 export class UserRepositoryController {
-  constructor(private readonly userRepository: userrepository) {}
+  constructor(
+    private readonly userRepository: userrepository,
+    @Inject('LOGGER') private readonly logger: Logger,
+  ) {}
 
   @Get()
   findUsers(@Query() query: Record<string, string>) {
@@ -33,14 +45,16 @@ export class UserRepositoryController {
 
   @Get(':id')
   findUserById(@Param('id') id: string) {
+    this.logger.info;
     return this.userRepository.findUserById(Number(id));
   }
 
   @Post()
   createUser(@Body() body: CreateUserDto) {
     const newUser: NewUser = {
-      username: body.username,
+      Username: body.Username,
       password: body.password,
+      email: body.email,
     };
 
     return this.userRepository.createUser(newUser);

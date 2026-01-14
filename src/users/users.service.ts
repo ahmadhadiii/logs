@@ -4,13 +4,6 @@ import { UpdateUserDto } from './dto/update-user.dto';
 import { PrismaService } from 'src/prisma.service';
 import * as bcrypt from 'bcrypt';
 
-
-
-
-
-
-
-
 @Injectable()
 export class UsersService {
   constructor(private readonly prisma: PrismaService) {}
@@ -20,29 +13,27 @@ export class UsersService {
 
     const user = await this.prisma.user.create({
       data: {
-        username: createUserDto.username,
+        username: createUserDto.Username,
         password: hashedPassword,
       },
     });
 
     return user;
   }
-  async register (createUserDto: CreateUserDto){
-  return this.create(createUserDto)
-
-}
-async login (createUserDto:CreateUserDto){
-  return this.create(createUserDto)
-}
-   
-
-  async findAll() {
-    return this.prisma.user.findMany()
+  async register(createUserDto: CreateUserDto) {
+    return this.create(createUserDto);
+  }
+  async login(createUserDto: CreateUserDto) {
+    return this.create(createUserDto);
   }
 
- async findOne( username : string,) {
+  async findAll() {
+    return this.prisma.user.findMany();
+  }
+
+  async findOne(username: string) {
     const user = await this.prisma.user.findFirst({
-      where:{ username },
+      where: { username },
     });
 
     return user;

@@ -1,7 +1,7 @@
 import 'dotenv/config';
 import { Kysely, PostgresDialect } from 'kysely';
 import { Pool } from 'pg';
-import { DB } from 'kysely-codegen';
+import { DB } from 'sql/types';
 
 export const db = new Kysely<DB>({
   dialect: new PostgresDialect({
