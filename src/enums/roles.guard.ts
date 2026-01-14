@@ -1,4 +1,3 @@
-
 import { Injectable, CanActivate, ExecutionContext } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
 import { Role } from '@prisma/client';
@@ -17,8 +16,7 @@ export class RolesGuard implements CanActivate {
       return true;
     }
     const { user } = context.switchToHttp().getRequest();
-    console.log(user, requiredRoles, user.Roles)
+    console.log(user, requiredRoles, user.Roles);
     return requiredRoles.some((role) => user.Roles?.includes(role));
-  
   }
 }

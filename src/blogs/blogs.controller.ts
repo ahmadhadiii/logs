@@ -41,7 +41,7 @@ export class BlogsController {
 
   @Post()
   create(@Body() createBlogDto: CreateBlogDto, @Req() req: Request) {
-    const userId = req.user?.id;
+    const userId = req.secure;
 
     if (!userId) return;
 

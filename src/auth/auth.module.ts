@@ -1,11 +1,10 @@
-
 import { Module } from '@nestjs/common';
 import { AuthService } from './auth.service';
 import { UsersModule } from '../users/users.module';
 import { JwtModule } from '@nestjs/jwt';
 import { AuthController } from './auth.controller';
 import { jwtConstants } from './constants';
-
+import { userrepository } from 'src/user.repository';
 @Module({
   imports: [
     UsersModule,
@@ -15,7 +14,7 @@ import { jwtConstants } from './constants';
       signOptions: { expiresIn: '2h' },
     }),
   ],
-  providers: [AuthService],
+  providers: [AuthService, userrepository],
   controllers: [AuthController],
   exports: [AuthService],
 })
